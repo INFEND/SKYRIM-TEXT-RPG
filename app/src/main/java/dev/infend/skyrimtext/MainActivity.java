@@ -1951,17 +1951,20 @@ public final class MainActivity extends Activity {
         LinearLayout strip=row();strip.setPadding(dp(4),dp(7),dp(4),dp(6));
         strip.setBackgroundColor(0xff050505);host.addView(strip,lp(-1,-2));
         int tempColor=w.temperature<=0?0xff82b9dc:w.temperature>=25?0xffe7a470:0xffd4c19f;
-        weatherMetric(strip,w.timeGlyph(),w.time(),"Время",ITEM_GOLD);
+        weatherMetric(strip,"calendar",WorldWeather.date(game.day),"Дата",ITEM_GOLD);
+        weatherMetric(strip,w.timeGlyph(),w.time(game.minute),"Время",ITEM_GOLD);
         weatherMetric(strip,w.glyph,w.weather,"Погода",0xffb8c2ce);
         weatherMetric(strip,"temperature",w.formattedTemperature(),"Температура",tempColor);
-        strip.setContentDescription("Игровая погода и температура: "+w.weather+", "+w.formattedTemperature()+", "+w.time());
+        strip.setContentDescription(WorldWeather.date(game.day)+", "+w.time(game.minute)+", "+w.weather+", "+w.formattedTemperature());
     }
     private void weatherMetric(LinearLayout host,String glyph,String value,String label,int color){
         LinearLayout col=column();col.setGravity(Gravity.CENTER);col.setPadding(dp(2),0,dp(2),0);
         host.addView(col,new LinearLayout.LayoutParams(0,-2,1));
         col.addView(new HudGlyphView(this,glyph,color),lp(25,25));
-        TextView number=hudText(value,15,color,true);
-        LinearLayout.LayoutParams np=lp(-1,-2);np.topMargin=dp(3);col.addView(number,np);
+        TextView number=hudText(value,13,color,true);
+        number.setSingleLine(false);number.setMaxLines(3);number.setGravity(Gravity.CENTER);
+        number.setAutoSizeTextTypeUniformWithConfiguration(9,Math.max(10,sp(13)),1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams np=lp(-1,dp(44));np.topMargin=dp(3);col.addView(number,np);
         TextView caption=hudText(label,10,MUTED,false);
         LinearLayout.LayoutParams cp=lp(-1,-2);cp.topMargin=dp(3);col.addView(caption,cp);
     }
@@ -2317,15 +2320,15 @@ public final class MainActivity extends Activity {
     private void renderStoryLocationDirectory(){
         String city=game.progress.location;
         boolean world="WORLD".equals(game.mode)&&!game.road.pending();
-        if(LocationGalleryView.hasGallery(city)||WorkImageEditor.hasPrimary(this,"location",city)||
-            !CityArchitecture.groupsWithGalleries(city).isEmpty())renderLocationWeather(content);
+        renderLocationWeather(content);
         if(world||(!"COMBAT".equals(game.mode)&&!game.road.pending()))
             renderCityArchitecture(content,city,world);
     }
     private void renderCityArchitecture(LinearLayout host,String city,boolean interactive){
         java.util.List<java.util.List<String>> groups=CityArchitecture.groupsWithGalleries(city);
         if(groups.isEmpty())return;
-        addText(host,"Городские локации",20,TEXT,true,6);
+        TextView navigation=text("НАВИГАЦИЯ",20,TEXT,true);
+        navigation.setGravity(Gravity.CENTER);host.addView(navigation,lp(-1,-2));space(host,6);
         if(cityIconsOnly()){
             renderCityIconRow(host,city,groups,interactive);
             space(host,6);
@@ -2856,18 +2859,6 @@ public final class MainActivity extends Activity {
                 requestAiTurn("Продолжи историю моего героя в текущем месте с учётом памяти и подтверждённых фактов. Не начинай заново и не повторяй уже совершённые действия. Без effects; предложи десять новых вариантов.",false));
             return;
         }
-        String pending=pendingAiAction();
-        if(!pending.isEmpty()){
-            actionButton("ПОВТОРИТЬ ДЕЙСТВИЕ","Продолжить с прежним броском",true,()->retryLockedAction());
-            actionButton("ОТМЕНИТЬ НЕЗАВЕРШЁННОЕ ДЕЙСТВИЕ","Вернуться к выбору без применения эффектов",false,()->{
-                new android.app.AlertDialog.Builder(this).setTitle("Отменить действие?")
-                    .setMessage("Незавершённая ИИ-сцена и её результат будут отброшены. Состояние героя не изменится.")
-                    .setNegativeButton("Назад",null).setPositiveButton("Отменить",(d,w)->{
-                        clearAiPending();selectedAiChoices.clear();aiOwnDraft="";clearAiDraft();
-                        aiTurnStatus="";aiTurnPreview="";aiChoicePreview.clear();render();
-                    }).show();
-            });
-        }
         LinearLayout narrative=card();
         aiTurnText=text("",16,TEXT,false);
         aiTurnText.setTypeface(SovngardeTypeface.face(this,false));
@@ -2965,7 +2956,7 @@ public final class MainActivity extends Activity {
                 .append(value).append("\n");
             String compound=combined.toString();
             persistAiDraft();
-            String locked=pendingAiAction();if(!locked.isEmpty()&&!compound.equals(locked)){toast("Сначала повтори или отмени незавершённое действие вверху сцены.");return;}
+            String locked=pendingAiAction();if(!locked.isEmpty()&&!compound.equals(locked))clearAiPending();
             if(!value.isEmpty()){
                 if(compound.equals(pendingAiAction())){
                     int chance=prefs.getInt(AI_PENDING_CHANCE,-1);
@@ -2989,7 +2980,7 @@ public final class MainActivity extends Activity {
                     "\nОцени единый шанс составного действия. Для простых мирных действий без риска укажи customChance=null. Не исполняй до проверки движком.",false,true,-2,compound);
                 return;
             }
-            if(compound.equals(pendingAiAction())){String lockedInstruction=prefs.getString(AI_PENDING_INSTRUCTION,"");if(!lockedInstruction.isEmpty()&&LockedChecks.restore(prefs.getString(AI_PENDING_CHECKS,""))!=null){requestAiTurn(lockedInstruction,true);return;}toast("Сохранённая проверка недоступна");return;}
+            if(compound.equals(pendingAiAction())){String lockedInstruction=prefs.getString(AI_PENDING_INSTRUCTION,"");if(!lockedInstruction.isEmpty()&&LockedChecks.restore(prefs.getString(AI_PENDING_CHECKS,""))!=null){requestAiTurn(lockedInstruction,true);return;}clearAiPending();}
             LockedChecks checks=new LockedChecks();
             StringBuilder instruction=new StringBuilder(compound);
             instruction.append("\nУчитывай конфликты действий: невозможное не исполняй. ");
@@ -3346,6 +3337,8 @@ public final class MainActivity extends Activity {
                     VisualSnapshot visualBefore=new VisualSnapshot(next);
                     if(actionResolved)FixShopAiContext.commitRetry(next,prefs.getInt(AI_PENDING_FATE,-1));
                     completed.apply(next,actionResolved);
+                    if(actionResolved&&next.day==originalGame.day&&next.hour==originalGame.hour&&next.minute==originalGame.minute){next.advanceMinutes(10);}
+                    next.syncLivingSystems();
                     next.progress.sync(next);
                     next.katherine.observeTravel(next); // Factual location only; no scripted NPC initiative.
                     if(actionResolved){if(expectedChance>=0){next.lastCheckChance=expectedChance;next.lastCheckRoll=prefs.getInt(AI_PENDING_DIE,-1);}recordVisual(visualBefore,next,completed.journal.isEmpty()?"Продолжение истории":completed.journal);LockedChecks lockedChecks=LockedChecks.restore(prefs.getString(AI_PENDING_CHECKS,""));if(lockedChecks!=null)next.lastLivingResult.put("checks",lockedChecks.snapshot());}
@@ -3368,7 +3361,7 @@ public final class MainActivity extends Activity {
                     aiTurnStatus="";
                  }catch(Exception ex){
                     if(game==originalGame)ItemCatalog.restoreAiItems(originalGame.progress.aiItems);
-                    if(!local&&repairAttempt==0&&game==originalGame&&ex instanceof org.json.JSONException){
+                    if(repairAttempt==0&&game==originalGame&&ex instanceof org.json.JSONException){
                         aiTurnBusy=false;aiTurnPreview="";
                         String fix=proposalOnly?
                             "\nИсправление: верни только JSON {\"customChance\":42} либо {\"customChance\":null}; число без кавычек.":
@@ -3376,7 +3369,7 @@ public final class MainActivity extends Activity {
                         requestAiTurn(instruction+fix,actionResolved,proposalOnly,expectedChance,customAction,1);
                         if(aiTurnBusy)return;
                     }
-                    aiTurnStatus=game==originalGame?"Не удалось завершить ИИ-сцену: "+ex.getMessage()+". Повтори или отмени действие; сохранение не изменилось.":"Сцена сохранена, но не удалось обновить её отображение.";
+                    aiTurnStatus=game==originalGame?"Не удалось завершить ИИ-сцену: "+ex.getMessage()+". Можно выбрать любое следующее действие; сохранение не изменилось.":"Сцена сохранена, но не удалось обновить её отображение.";
                 }
                 aiTurnBusy=false;
                 if(!local||aiTurnStatus.isEmpty()){aiTurnPreview="";aiChoicePreview.clear();}
@@ -5367,7 +5360,7 @@ public final class MainActivity extends Activity {
         livingLink(content,"Сопротивления","","shield",()->livingHeroDetails("Сопротивления",game.progress.racePassive(game)+"\nСнижение физического урона: "+String.format(java.util.Locale.ROOT,"%.1f%%",100*game.progress.damageReduction())));
         livingLink(content,"Подробная статистика","","hero",()->{heroDetailed=true;render();});
     }
-    private boolean livingBusy(){return game.solitude.custody()||aiTurnBusy||!pendingAiAction().isEmpty()||"COMBAT".equals(game.mode)||game.road.pending();}
+    private boolean livingBusy(){return game.solitude.custody()||aiTurnBusy||"COMBAT".equals(game.mode)||game.road.pending();}
     private void livingEconomyDialog(){
         if(livingBusy()){toast("Финансы недоступны во время действия");return;}
         game.syncLivingSystems();LinearLayout panel=column();livingLine(panel,"На руках",livingNumber(game.gold),ITEM_GOLD);livingLine(panel,"В обороте",livingNumber(game.economy.capital),TEXT);livingLine(panel,"Доход / день",livingNumber(game.economy.income()),ITEM_UP);livingLine(panel,"Накопленный доход",livingNumber(game.economy.accrued),ITEM_UP);
@@ -6483,7 +6476,6 @@ public final class MainActivity extends Activity {
         if(!game.started)return "Сначала начни игру.";
         if(game.solitude.custody())return "Герой находится под стражей.";
         if(aiTurnBusy)return "Выполняется генерация ИИ.";
-        if(!pendingAiAction().isEmpty())return "Заверши, повтори или отмени незавершённое действие ИИ в сцене.";
         if("COMBAT".equals(game.mode))return "Идёт бой.";
         if(game.road.pending())return "Не завершена дорожная встреча.";
         return "";
@@ -7224,7 +7216,6 @@ public final class MainActivity extends Activity {
         aiToggle.setChecked(prefs.getBoolean("ai_enabled",false));
         aiToggle.setOnCheckedChangeListener((v,on)->{
             if(on==prefs.getBoolean("ai_enabled",false))return;
-            if(!pendingAiAction().isEmpty()||aiTurnBusy){v.setChecked(!on);toast("Сначала заверши или отмени текущий ход");return;}
             cancelAiForSourceChange();
             prefs.edit().putBoolean("ai_enabled",on).apply();
             game.setAiNarrativeMode(on);
