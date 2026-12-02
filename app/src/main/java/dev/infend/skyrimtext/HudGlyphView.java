@@ -43,6 +43,7 @@ final class HudGlyphView extends View {
             case "level":path(c,4,11,12,3,20,11);path(c,4,20,12,12,20,20);break;
             case "bag":c.drawRoundRect(4,7,20,22,3,3,p);c.drawArc(8,1,16,13,180,180,false,p);line(c,5,13,19,13);break;
             case "septims":c.drawCircle(12,12,9,p);c.drawCircle(12,12,5,p);line(c,12,8,12,16);break;
+            case "calendar":c.drawRoundRect(3,5,21,22,2,2,p);line(c,3,10,21,10);line(c,8,2,8,7);line(c,16,2,16,7);for(int y=14;y<=18;y+=4)for(int x=7;x<=17;x+=5)c.drawCircle(x,y,.5f,p);break;
             case "temperature":c.drawCircle(12,18,4,p);path(c,9,15,9,5,10,2,14,2,15,5,15,15);line(c,12,8,12,18);break;
             case "moon":{Path m=new Path();m.moveTo(15,2);m.cubicTo(3,1,0,14,8,20);m.cubicTo(13,24,20,20,22,15);m.cubicTo(14,17,8,9,15,2);c.drawPath(m,p);break;}
             case "sun":sun(c,12,12,5);break;
