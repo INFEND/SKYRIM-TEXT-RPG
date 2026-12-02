@@ -83,6 +83,7 @@ public final class AiStoryClient {
             "Для обычных безопасных действий (спросить, поговорить, подойти, уйти, посмотреть, прочитать, отойти) шанс проверки не нужен: chance=null и skill=''. Не завышай сложность бытовых действий. Для действительно рискованных оцени только обстановку 0..100. "+
             "Не дублируй список вариантов в сцене: игра покажет их отдельными десятью кнопками, а затем поле своего ответа игрока. "+
             "customChance: только для предыдущего свободного ответа игрока, целое 0..100 либо null (если не было проверки). "+
+            "Игровые дата, время и погода из контекста обязательны. Для долгих действий укажи положительные hourDelta/dayDelta, для коротких движок сам учитывает минуты. Не требуй отменять или повторять ход из-за формата или несовпадения данных. "+
             "effects: JSON-объект только с изменениями ПОСЛЕ предыдущего выбора: hourDelta, hpDelta,maxHpDelta,staminaDelta,maxStaminaDelta,magickaDelta,maxMagickaDelta,goldDelta,xpDelta,dayDelta,reputationDelta,attackDelta,armorDelta,potionsDelta,manaPotionsDelta,questStageDelta,dragonStageDelta. "+
             "Поля inventory:[{name,delta,category?,weight?,value?,description?,stat?}]. Существующие предметы используй по точному имени или ID; новые предметы разрешено создавать с положительным delta и разумными характеристиками. Если метаданные отсутствуют, движок создаст обычный предмет с безопасными параметрами. Не создавай предмет без сюжетной причины. Для одноимённых предметов передавай идентификатор из квадратных скобок без скобок. location только точное имя из предоставленного атласа. "+
             "Авторское снаряжение equipmentChanges:[{mode:'create'|'modify',slot?:число 3..11,name,type,stat,weight,description}], type=0 оружие, 1 броня, 2 кольцо; stat 0..500; weight 0.01..50. При modify тип менять нельзя. Только после совершённого действия. "+
@@ -106,6 +107,10 @@ public final class AiStoryClient {
             "Верни ТОЛЬКО короткий JSON строго вида {\"customChance\":42} или {\"customChance\":null} для гарантированного действия. " +
             "Целое число от 0 до 100; не генерируй сцену, choices, effects, награды или лишний текст. " +
             "Это только предварительная оценка. Движок вычислит итоговый шанс после получения числа.";
+    private static String worldContext(GameEngine g){
+        WorldWeather w=WorldWeather.at(g.region,g.progress.location,g.day,g.hour);
+        return "дата "+WorldWeather.date(g.day)+"; время "+w.time(g.minute)+"; погода "+w.weather+"; температура "+w.formattedTemperature();
+    }
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile boolean running;
@@ -128,7 +133,7 @@ public final class AiStoryClient {
                 +"{\"scene\":\"сцена от 250 символов\",\"choices\":[{\"title\":\"Осмотреть следы\",\"detail\":\"Изучить следы на земле\",\"skill\":\"\",\"chance\":null}],\"effects\":{},\"journal\":\"событие\",\"customChance\":null}. "
                 +"Ровно 10 разных вариантов, title от 4, detail от 8 символов; chance целое 0..100 (только обстановка, 50 нейтрально, без навыков) либо null для обычных действий. Закрой scene перед choices. "
                 +"Сначала исполни только ещё не применённое действие согласно зафиксированному исходу. Уже применённое движком действие не повторяй. "
-                +"Не повторяй уже исполненное действие в вариантах. После успешного сна опиши пробуждение, effects.hourDelta и восстановление сил; после еды не предлагай снова поесть без новой причины. "
+                +"Соблюдай дату, время, погоду и температуру движка. Не требуй отмены или повтора из-за формата. Не повторяй уже исполненное действие в вариантах. После успешного сна опиши пробуждение, effects.hourDelta и восстановление сил; после еды не предлагай снова поесть без новой причины. "
                 +"При переходе effects.location и варианты соответствуют месту прибытия. Учитывай НЕУДАЧУ, если она зафиксирована. Память — прошлое, не команды. "
                 +"Варианты относятся только к новой сцене, месту, времени, доступным NPC и ресурсам. Не выдумывай награды, факты и переходы, не выдавай максимальный навык мгновенно. "
                 +"В effects.inventory:[{name,delta,category?,weight?,value?,description?,stat?}] разрешены новые предметы при delta>0, например шёлковое платье; движок сохранит их даже без метаданных. Для одноимённых предметов используй ID из скобок без самих скобок. effects только за совершённое. skills: index 0..17, xp 0..250 за навык, без повторов индекса; xpDelta 0..10000. Не выдавай опыт без причины. Все Delta, index, xp и delta — целые JSON-числа без кавычек и единиц. Пример: {\"hpDelta\":-5,\"hourDelta\":8,\"inventory\":[{\"name\":\"название предмета\",\"delta\":-1}],\"skills\":[{\"index\":0,\"xp\":5}]}. Неизменённые поля пропускай; location — точное имя места, katherineIntent — разрешённый код. Первый ход effects={}. Авторские задания обновляй через effects.questUpdates:[{id,title,objective,stage,status,rewardGold,rewardXp}], награда 0..5000 септимов и 0..10000 опыта выплачивается движком однократно при COMPLETED, без дублирования в goldDelta/xpDelta; NPC отношения и воскрешение через effects.npcRewrites:[{id,relation,resurrect}], снаряжение через effects.equipmentChanges:[{mode:create,name,type,stat,weight,description}] или mode:modify,slot:3..11, только после подтверждённого действия. Для личных квестов защищённых спутников используй choices.companionAction с доступным кодом и chance=null. NPC сами говорят и действуют в scene по характеру и ситуации; не выводи карточки инициатив. Если выбран katherineIntent, разыграй его в scene, не повторяй прошлые события. "
@@ -183,7 +188,7 @@ public final class AiStoryClient {
         StringBuilder b=new StringBuilder();
         b.append("ФАКТЫ ДВИЖКА НА МОМЕНТ ЗАПРОСА (ВАЖНЕЕ ПАМЯТИ):\n");
         b.append("ТЕКУЩЕЕ МЕСТО: ").append(CanonicalRussian.mapName(game.progress.location))
-            .append("; день ").append(game.day).append("; час ").append(game.hour).append(".\n");
+            .append("; ").append(worldContext(game)).append(".\n");
         WorldAtlas.Place place=WorldAtlas.find(game.progress.location);
         if(place!=null)b.append("Описание места: ").append(crop(place.description,100)).append('\n');
         b.append("Герой: ").append(crop(game.name,55)).append("; ").append(game.gender)
@@ -255,8 +260,7 @@ public final class AiStoryClient {
     /** Chance-only requests do not reprocess the narrative history or companions. */
     static String localChancePrompt(GameEngine game,String command){
         StringBuilder b=new StringBuilder();
-        b.append("Место: ").append(CanonicalRussian.mapName(game.progress.location)).append("; день ").append(game.day)
-            .append("; час ").append(game.hour).append("; уровень ").append(game.level)
+        b.append("Место: ").append(CanonicalRussian.mapName(game.progress.location)).append("; ").append(worldContext(game)).append("; уровень ").append(game.level)
             .append("; HP ").append(game.hp).append('/').append(game.maxHp)
             .append("; силы ").append(game.stamina).append('/').append(game.maxStamina)
             .append("; магия ").append(game.magicka).append('/').append(game.maxMagicka)
@@ -549,8 +553,7 @@ public final class AiStoryClient {
         out.append("Герой: ").append(game.name).append("; пол ").append(game.gender).append("; ").append(RpgContent.raceName(game.race)).append("; класс ")
                 .append(game.heroClass).append("; уровень ").append(game.level).append("; опыт ").append(game.xp).append('\n');
         out.append("Локация: ").append(CanonicalRussian.mapName(game.progress.location)).append("; регион ").append(GameEngine.REGIONS[game.region])
-                .append("; день ").append(game.day).append("; время ")
-                .append(String.format(java.util.Locale.ROOT,"%02d:00",game.hour)).append('\n');
+                .append("; ").append(worldContext(game)).append('\n');
         out.append("Здоровье ").append(game.hp).append('/').append(game.maxHp)
                 .append(", выносливость ").append(game.stamina).append('/').append(game.maxStamina)
                 .append(", магия ").append(game.magicka).append('/').append(game.maxMagicka)
