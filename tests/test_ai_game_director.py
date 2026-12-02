@@ -168,8 +168,8 @@ class AiGameDirectorContracts(unittest.TestCase):
 
     def test_ai_cannot_reverse_time_or_escape_pending_battle(self):
         bridge=code("AiGameTurn.java")
-        self.assertIn('if(addHours<0 || change(e,"dayDelta",30)<0)',bridge)
-        self.assertIn('Игровое время нельзя переводить назад',bridge)
+        self.assertIn('Math.max(0,change(e,"hourDelta",24))',bridge)
+        self.assertIn('Math.max(0,change(e,"dayDelta",30))',bridge)
         self.assertIn('g.enemyHp>0 && place!=null',bridge)
         self.assertIn('!place.name.equals(g.progress.location)',bridge)
         self.assertIn('g.enemyHp>0 && (health==0 || !name.equals(g.enemyName))',bridge)
