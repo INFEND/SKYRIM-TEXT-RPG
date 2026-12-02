@@ -181,9 +181,6 @@ public final class AiGameTurn {
         normalizeModelEffects(json);
         if(lockedChance!=-2){
             // The engine owns the chance. Missing echo or known null is not a new roll.
-            if(json.has("customChance")&&!json.isNull("customChance")&&
-                    probability(json,"customChance")!=lockedChance)
-                throw new JSONException("ИИ изменил шанс после проверки");
             json.put("customChance",lockedChance<0?JSONObject.NULL:lockedChance);
         }
         JSONArray options=json.optJSONArray("choices");
@@ -428,12 +425,10 @@ public final class AiGameTurn {
         int st=cap((long)g.stamina+change(e,"staminaDelta",500),0,maxSt);
         int mg=cap((long)g.magicka+change(e,"magickaDelta",500),0,maxMg);
         int gold=cap((long)g.gold+change(e,"goldDelta",5000),0,Math.max(10000000,g.gold));
-        int addHours=change(e,"hourDelta",24);
-        if(addHours<0 || change(e,"dayDelta",30)<0)
-            throw new JSONException("Игровое время нельзя переводить назад");
+        int addHours=Math.max(0,change(e,"hourDelta",24));
         int totalHours=g.hour+addHours;
         int nextHour=Math.floorMod(totalHours,24);
-        int day=cap((long)g.day+change(e,"dayDelta",30)+Math.floorDiv(totalHours,24),1,1000000);
+        int day=cap((long)g.day+Math.max(0,change(e,"dayDelta",30))+Math.floorDiv(totalHours,24),1,1000000);
         int rep=cap((long)g.reputation+change(e,"reputationDelta",30),-100,100);
         int attack=cap((long)g.attack+change(e,"attackDelta",15),1,5000);
         int armor=cap((long)g.armor+change(e,"armorDelta",15),0,5000);
