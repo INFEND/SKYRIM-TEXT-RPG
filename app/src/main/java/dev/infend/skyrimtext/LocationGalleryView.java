@@ -405,12 +405,13 @@ public final class LocationGalleryView extends LinearLayout {
         next.setContentDescription("Следующий вид");
         next.setOnClickListener(v->move(1));
         controls.addView(next,new LayoutParams(dp(48),dp(48)));
-        if(visibleImageCount()==1){previous.setVisibility(View.INVISIBLE);next.setVisibility(View.INVISIBLE);}
+        if(visibleImageCount()<2){previous.setVisibility(View.INVISIBLE);next.setVisibility(View.INVISIBLE);}
 
         indicators=new LinearLayout(context);
         indicators.setGravity(Gravity.CENTER);
         LayoutParams dotsParams=new LayoutParams(-1,dp(28));
         galleryBody.addView(indicators,dotsParams);
+        indicators.setVisibility(visibleImageCount()>=2?View.VISIBLE:View.GONE);
         for(int i=0;i<visibleImageCount();i++){
             final int index=i;
             FrameLayout hit=new FrameLayout(context);
