@@ -35,6 +35,14 @@ with zipfile.ZipFile(apk) as z:
     action_index="assets/icons/action_choices_283.tsv"
     assert len(z.read(action_index).decode("utf-8").splitlines())==284,action_index
     assert "assets/icons/action_choices_LICENSE.txt" in names
+    extension="assets/icons/action_choices_200_extension.tsv"
+    extension_data=z.read(extension)
+    assert extension_data==(ROOT/"app/src/main"/extension).read_bytes()
+    extension_rows=extension_data.decode("utf-8").splitlines()[1:]
+    assert len(extension_rows)==200
+    assert [int(r.split("\t")[0]) for r in extension_rows]==list(range(284,484))
+    assert len({r.split("\t")[4] for r in extension_rows})==148
+    assert "assets/icons/action_choices_extension_LICENSE.txt" in names
     engine=ROOT/"dist/SKYRIM-LOCAL-AI.apk"
     module=json.loads(z.read("assets/engine_module.json"))
     assert module["size"]==engine.stat().st_size and module["sha256"]==hashlib.sha256(engine.read_bytes()).hexdigest()

@@ -1,0 +1,201 @@
+id	label	category	source	resource
+284	Допросить	Расширенное общение	lucide:message-circle-question	action_ext_message_circle_question
+285	Заключить перемирие	Расширенное общение	lucide:handshake	action_ext_handshake
+286	Объявить	Расширенное общение	lucide:megaphone	action_ext_megaphone
+287	Утешить	Расширенное общение	lucide:heart-handshake	action_ext_heart_handshake
+288	Предупредить	Расширенное общение	lucide:message-circle-warning	action_ext_message_circle_warning
+289	Похвалить	Расширенное общение	lucide:message-circle-heart	action_ext_message_circle_heart
+290	Поспорить	Расширенное общение	lucide:messages-square	action_ext_messages_square
+291	Перебить	Расширенное общение	lucide:hand	action_ext_hand
+292	Дать обещание	Расширенное общение	lucide:message-square-quote	action_ext_message_square_quote
+293	Произнести речь	Расширенное общение	lucide:speech	action_ext_speech
+294	Ударить ногой	Расширенный бой	lucide:footprints	action_ext_footprints
+295	Ударить щитом	Расширенный бой	lucide:shield-alert	action_ext_shield_alert
+296	Атаковать двумя клинками	Расширенный бой	lucide:swords	action_ext_swords
+297	Пробить защиту	Расширенный бой	lucide:shield-off	action_ext_shield_off
+298	Сменить цель	Расширенный бой	lucide:target	action_ext_target
+299	Совершить рывок	Расширенный бой	lucide:move-right	action_ext_move_right
+300	Перекатиться	Расширенный бой	lucide:corner-up-left	action_ext_corner_up_left
+301	Подсечь противника	Расширенный бой	lucide:arrow-down-to-line	action_ext_arrow_down_to_line
+302	Занять оборону	Расширенный бой	lucide:shield-plus	action_ext_shield_plus
+303	Прекратить бой	Расширенный бой	lucide:flag-off	action_ext_flag_off
+304	Выбрать слабое место	Боевая тактика	lucide:crosshair	action_ext_crosshair
+305	Обойти с фланга	Боевая тактика	lucide:arrow-left-right	action_ext_arrow_left_right
+306	Занять укрытие	Боевая тактика	lucide:shield-check	action_ext_shield_check
+307	Подать сигнал атаки	Боевая тактика	lucide:flag	action_ext_flag
+308	Позвать подкрепление	Боевая тактика	lucide:users	action_ext_users
+309	Отрезать путь отступления	Боевая тактика	lucide:route	action_ext_route
+310	Разведать позиции	Боевая тактика	lucide:user-round-search	action_ext_user_round_search
+311	Выманить противника	Боевая тактика	lucide:target	action_ext_target
+312	Удерживать позицию	Боевая тактика	lucide:shield-half	action_ext_shield_half
+313	Вызвать на поединок	Боевая тактика	lucide:swords	action_ext_swords
+314	Рассеять магию	Дополнительная магия	lucide:sparkles	action_ext_sparkles
+315	Установить магическую руну	Дополнительная магия	lucide:flame	action_ext_flame
+316	Создать магический свет	Дополнительная магия	lucide:sun	action_ext_sun
+317	Использовать телекинез	Дополнительная магия	lucide:magnet	action_ext_magnet
+318	Поглотить здоровье	Дополнительная магия	lucide:heart-pulse	action_ext_heart_pulse
+319	Поглотить запас сил	Дополнительная магия	lucide:battery-charging	action_ext_battery_charging
+320	Замедлить время	Дополнительная магия	lucide:timer	action_ext_timer
+321	Принять бесплотную форму	Дополнительная магия	lucide:cloud-fog	action_ext_cloud_fog
+322	Подчинить разум	Дополнительная магия	lucide:brain	action_ext_brain
+323	Успокоить противника	Дополнительная магия	lucide:hand	action_ext_hand
+324	Отбросить криком	Драконьи способности	lucide:wind	action_ext_wind
+325	Извергнуть пламя	Драконьи способности	lucide:flame	action_ext_flame
+326	Извергнуть мороз	Драконьи способности	lucide:snowflake	action_ext_snowflake
+327	Призвать грозу	Драконьи способности	lucide:cloud-lightning	action_ext_cloud_lightning
+328	Рассеять облака	Драконьи способности	lucide:cloud-sun	action_ext_cloud_sun
+329	Позвать дракона	Драконьи способности	lucide:audio-lines	action_ext_audio_lines
+330	Оседлать дракона	Драконьи способности	lucide:feather	action_ext_feather
+331	Отбросить голос вдаль	Драконьи способности	lucide:ear-off	action_ext_ear_off
+332	Совершить стремительный рывок	Драконьи способности	lucide:arrow-big-right	action_ext_arrow_big_right
+333	Призвать зверей	Драконьи способности	lucide:paw-print	action_ext_paw_print
+334	Выпить кровь	Вампиризм и ликантропия	lucide:droplet	action_ext_droplet
+335	Обратить в вампира	Вампиризм и ликантропия	lucide:moon	action_ext_moon
+336	Излечить вампиризм	Вампиризм и ликантропия	lucide:heart-pulse	action_ext_heart_pulse
+337	Излечить ликантропию	Вампиризм и ликантропия	lucide:paw-print	action_ext_paw_print
+338	Принять тёмный дар	Вампиризм и ликантропия	lucide:moon-star	action_ext_moon_star
+339	Пожрать останки	Вампиризм и ликантропия	lucide:bone	action_ext_bone
+340	Активировать ночное зрение	Вампиризм и ликантропия	lucide:eye	action_ext_eye
+341	Притянуть жертву магией	Вампиризм и ликантропия	lucide:hand	action_ext_hand
+342	Превратиться в туман	Вампиризм и ликантропия	lucide:cloud	action_ext_cloud
+343	Издать устрашающий рёв	Вампиризм и ликантропия	lucide:audio-lines	action_ext_audio_lines
+344	Осмотреть издалека	Исследование мира	lucide:binoculars	action_ext_binoculars
+345	Отметить место на карте	Исследование мира	lucide:map-pin	action_ext_map_pin
+346	Определить направление	Исследование мира	lucide:compass	action_ext_compass
+347	Подняться на вершину	Исследование мира	lucide:mountain	action_ext_mountain
+348	Спуститься по верёвке	Исследование мира	lucide:cable	action_ext_cable
+349	Воспользоваться повозкой	Исследование мира	lucide:caravan	action_ext_caravan
+350	Выбрать другой маршрут	Исследование мира	lucide:route	action_ext_route
+351	Изучить карту	Исследование мира	lucide:map	action_ext_map
+352	Проверить указатель	Исследование мира	lucide:signpost	action_ext_signpost
+353	Замести следы	Исследование мира	lucide:footprints	action_ext_footprints
+354	Постучать в дверь	Окружение и механизмы	lucide:door-open	action_ext_door_open
+355	Запереть дверь	Окружение и механизмы	lucide:lock-keyhole	action_ext_lock_keyhole
+356	Выломать дверь	Окружение и механизмы	lucide:hammer	action_ext_hammer
+357	Ударить в колокол	Окружение и механизмы	lucide:bell-ring	action_ext_bell_ring
+358	Потянуть цепь	Окружение и механизмы	lucide:link	action_ext_link
+359	Настроить механизм	Окружение и механизмы	lucide:settings	action_ext_settings
+360	Наступить на плиту	Окружение и механизмы	lucide:circle-dot	action_ext_circle_dot
+361	Расставить символы	Окружение и механизмы	lucide:blocks	action_ext_blocks
+362	Проверить стену	Окружение и механизмы	lucide:brick-wall	action_ext_brick_wall
+363	Подобрать ключ	Окружение и механизмы	lucide:key-round	action_ext_key_round
+364	Распаковать	Инвентарь и предметы	lucide:package-open	action_ext_package_open
+365	Упаковать	Инвентарь и предметы	lucide:package	action_ext_package
+366	Объединить предметы	Инвентарь и предметы	lucide:combine	action_ext_combine
+367	Разделить стопку	Инвентарь и предметы	lucide:split	action_ext_split
+368	Оставить на хранение	Инвентарь и предметы	lucide:archive	action_ext_archive
+369	Забрать из хранилища	Инвентарь и предметы	lucide:archive-restore	action_ext_archive_restore
+370	Переименовать предмет	Инвентарь и предметы	lucide:tag	action_ext_tag
+371	Добавить в избранное	Инвентарь и предметы	lucide:star	action_ext_star
+372	Опознать артефакт	Инвентарь и предметы	lucide:gem	action_ext_gem
+373	Уничтожить предмет	Инвентарь и предметы	lucide:trash-2	action_ext_trash_2
+374	Замаскироваться	Преступления и правосудие	lucide:drama	action_ext_drama
+375	Проследить за целью	Преступления и правосудие	lucide:user-round-search	action_ext_user_round_search
+376	Подделать документ	Преступления и правосудие	lucide:file-pen	action_ext_file_pen
+377	Потребовать выкуп	Преступления и правосудие	lucide:coins	action_ext_coins
+378	Сообщить о преступлении	Преступления и правосудие	lucide:shield-alert	action_ext_shield_alert
+379	Обвинить	Преступления и правосудие	lucide:scale	action_ext_scale
+380	Оправдаться	Преступления и правосудие	lucide:shield-check	action_ext_shield_check
+381	Оспорить обвинение	Преступления и правосудие	lucide:gavel	action_ext_gavel
+382	Отбыть наказание	Преступления и правосудие	lucide:lock	action_ext_lock
+383	Дать показания	Преступления и правосудие	lucide:file-check	action_ext_file_check
+384	Проверить свойства ингредиента	Расширенное ремесло	lucide:flask-conical	action_ext_flask_conical
+385	Заполнить камень душ	Расширенное ремесло	lucide:gem	action_ext_gem
+386	Сшить одежду	Расширенное ремесло	lucide:scissors	action_ext_scissors
+387	Изготовить инструмент	Расширенное ремесло	lucide:hammer	action_ext_hammer
+388	Изготовить стрелы	Расширенное ремесло	lucide:arrow-up-right	action_ext_arrow_up_right
+389	Изготовить болты	Расширенное ремесло	lucide:target	action_ext_target
+390	Создать противоядие	Расширенное ремесло	lucide:flask-round	action_ext_flask_round
+391	Очистить предмет	Расширенное ремесло	lucide:brush	action_ext_brush
+392	Создать магический свиток	Расширенное ремесло	lucide:scroll	action_ext_scroll
+393	Изучить рецепт	Расширенное ремесло	lucide:book-open	action_ext_book_open
+394	Искупаться	Выживание и потребности	lucide:bath	action_ext_bath
+395	Умыться	Выживание и потребности	lucide:droplets	action_ext_droplets
+396	Переодеться	Выживание и потребности	lucide:shirt	action_ext_shirt
+397	Наполнить флягу	Выживание и потребности	lucide:droplet	action_ext_droplet
+398	Укрыться от дождя	Выживание и потребности	lucide:cloud-rain	action_ext_cloud_rain
+399	Охладиться	Выживание и потребности	lucide:thermometer-snowflake	action_ext_thermometer_snowflake
+400	Остановить кровотечение	Выживание и потребности	lucide:bandage	action_ext_bandage
+401	Принять противоядие	Выживание и потребности	lucide:pill	action_ext_pill
+402	Проверить самочувствие	Выживание и потребности	lucide:heart-pulse	action_ext_heart_pulse
+403	Выспаться до утра	Выживание и потребности	lucide:moon	action_ext_moon
+404	Арендовать комнату	Дом и хозяйство	lucide:key-round	action_ext_key_round
+405	Сменить место жительства	Дом и хозяйство	lucide:bed-double	action_ext_bed_double
+406	Обставить дом	Дом и хозяйство	lucide:armchair	action_ext_armchair
+407	Отремонтировать жилище	Дом и хозяйство	lucide:paint-roller	action_ext_paint_roller
+408	Посадить растение	Дом и хозяйство	lucide:sprout	action_ext_sprout
+409	Собрать урожай	Дом и хозяйство	lucide:wheat	action_ext_wheat
+410	Ухаживать за садом	Дом и хозяйство	lucide:flower-2	action_ext_flower_2
+411	Покормить скот	Дом и хозяйство	lucide:milk	action_ext_milk
+412	Назначить управителя	Дом и хозяйство	lucide:user-round-plus	action_ext_user_round_plus
+413	Расширить поместье	Дом и хозяйство	lucide:warehouse	action_ext_warehouse
+414	Взять за руку	Отношения и семья	lucide:hand-heart	action_ext_hand_heart
+415	Пригласить на свидание	Отношения и семья	lucide:heart	action_ext_heart
+416	Разорвать отношения	Отношения и семья	lucide:heart-off	action_ext_heart_off
+417	Помириться	Отношения и семья	lucide:users	action_ext_users
+418	Заслужить доверие	Отношения и семья	lucide:shield-check	action_ext_shield_check
+419	Выразить ревность	Отношения и семья	lucide:heart-crack	action_ext_heart_crack
+420	Простить	Отношения и семья	lucide:hand-heart	action_ext_hand_heart
+421	Позаботиться о ребёнке	Отношения и семья	lucide:baby	action_ext_baby
+422	Устроить сюрприз	Отношения и семья	lucide:gift	action_ext_gift
+423	Поддержать близкого	Отношения и семья	lucide:heart-handshake	action_ext_heart_handshake
+424	Приказать охранять	Спутники и животные	lucide:shield	action_ext_shield
+425	Приказать разведать местность	Спутники и животные	lucide:eye	action_ext_eye
+426	Приказать подобрать предмет	Спутники и животные	lucide:package	action_ext_package
+427	Исцелить спутника	Спутники и животные	lucide:heart-pulse	action_ext_heart_pulse
+428	Сменить снаряжение спутника	Спутники и животные	lucide:shirt	action_ext_shirt
+429	Отправить спутника домой	Спутники и животные	lucide:home	action_ext_home
+430	Покормить питомца	Спутники и животные	lucide:paw-print	action_ext_paw_print
+431	Погладить животное	Спутники и животные	lucide:hand	action_ext_hand
+432	Подозвать питомца	Спутники и животные	lucide:audio-lines	action_ext_audio_lines
+433	Отпустить животное на волю	Спутники и животные	lucide:door-open	action_ext_door_open
+434	Совершить подношение	Религия и даэдра	lucide:flame	action_ext_flame
+435	Прочитать молитву	Религия и даэдра	lucide:book-open	action_ext_book_open
+436	Освятить предмет	Религия и даэдра	lucide:sparkles	action_ext_sparkles
+437	Осквернить святилище	Религия и даэдра	lucide:circle-off	action_ext_circle_off
+438	Вызвать духа	Религия и даэдра	lucide:eye	action_ext_eye
+439	Заключить магический договор	Религия и даэдра	lucide:scroll-text	action_ext_scroll_text
+440	Разорвать магический договор	Религия и даэдра	lucide:scroll	action_ext_scroll
+441	Войти в иной план	Религия и даэдра	lucide:door-open	action_ext_door_open
+442	Изгнать нечисть	Религия и даэдра	lucide:sun	action_ext_sun
+443	Предложить душу	Религия и даэдра	lucide:gem	action_ext_gem
+444	Присягнуть правителю	Политика и фракции	lucide:crown	action_ext_crown
+445	Поднять знамя	Политика и фракции	lucide:flag	action_ext_flag
+446	Созвать совет	Политика и фракции	lucide:users-round	action_ext_users_round
+447	Подписать договор	Политика и фракции	lucide:scroll-text	action_ext_scroll_text
+448	Заключить союз	Политика и фракции	lucide:handshake	action_ext_handshake
+449	Объявить войну	Политика и фракции	lucide:swords	action_ext_swords
+450	Назначить командира	Политика и фракции	lucide:user-round-check	action_ext_user_round_check
+451	Потребовать аудиенции	Политика и фракции	lucide:crown	action_ext_crown
+452	Захватить власть	Политика и фракции	lucide:landmark	action_ext_landmark
+453	Лишить полномочий	Политика и фракции	lucide:shield-off	action_ext_shield_off
+454	Одолжить деньги	Расширенная экономика	lucide:coins	action_ext_coins
+455	Взять деньги в долг	Расширенная экономика	lucide:wallet	action_ext_wallet
+456	Вернуть долг	Расширенная экономика	lucide:receipt	action_ext_receipt
+457	Предложить залог	Расширенная экономика	lucide:scale	action_ext_scale
+458	Открыть торговую лавку	Расширенная экономика	lucide:store	action_ext_store
+459	Заказать доставку	Расширенная экономика	lucide:truck	action_ext_truck
+460	Попросить скидку	Расширенная экономика	lucide:badge-percent	action_ext_badge_percent
+461	Потребовать оплату	Расширенная экономика	lucide:banknote	action_ext_banknote
+462	Управлять торговлей	Расширенная экономика	lucide:chart-no-axes-combined	action_ext_chart_no_axes_combined
+463	Зарезервировать товар	Расширенная экономика	lucide:package-check	action_ext_package_check
+464	Сыграть на инструменте	Досуг и социальная жизнь	lucide:music	action_ext_music
+465	Спеть песню	Досуг и социальная жизнь	lucide:mic	action_ext_mic
+466	Станцевать	Досуг и социальная жизнь	lucide:music-2	action_ext_music_2
+467	Рассказать историю	Досуг и социальная жизнь	lucide:book-open	action_ext_book_open
+468	Выпить в компании	Досуг и социальная жизнь	lucide:beer	action_ext_beer
+469	Принять участие в состязании	Досуг и социальная жизнь	lucide:trophy	action_ext_trophy
+470	Сыграть в настольную игру	Досуг и социальная жизнь	lucide:chess-knight	action_ext_chess_knight
+471	Присоединиться к празднику	Досуг и социальная жизнь	lucide:party-popper	action_ext_party_popper
+472	Посетить церемонию	Досуг и социальная жизнь	lucide:flower	action_ext_flower
+473	Устроить пир	Досуг и социальная жизнь	lucide:utensils	action_ext_utensils
+474	Улыбнуться	Эмоции и реакции	lucide:smile	action_ext_smile
+475	Рассмеяться	Эмоции и реакции	lucide:laugh	action_ext_laugh
+476	Заплакать	Эмоции и реакции	lucide:frown	action_ext_frown
+477	Разозлиться	Эмоции и реакции	lucide:angry	action_ext_angry
+478	Возмутиться	Эмоции и реакции	lucide:annoyed	action_ext_annoyed
+479	Удивиться	Эмоции и реакции	lucide:eye	action_ext_eye
+480	Кивнуть	Эмоции и реакции	lucide:hand	action_ext_hand
+481	Покачать головой	Эмоции и реакции	lucide:headphones	action_ext_headphones
+482	Поклониться	Эмоции и реакции	lucide:user-round	action_ext_user_round
+483	Выразить благодарность	Эмоции и реакции	lucide:heart	action_ext_heart

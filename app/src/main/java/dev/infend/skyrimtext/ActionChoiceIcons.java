@@ -11,10 +11,10 @@ import android.view.View;
 import java.io.InputStream;
 import java.util.Locale;
 
-/** Compact offline atlas of the 283 user-approved action icons. */
+/** Offline atlas and approved vector expansion for action choices. */
 public final class ActionChoiceIcons {
     private ActionChoiceIcons(){}
-    public static final int TOTAL=283, CELL=96, COLS=17, ROWS=17;
+    public static final int BASE_TOTAL=283, TOTAL=483, CELL=96, COLS=17, ROWS=17;
     public static final String ASSET="icons/action_choices_283.webp";
     private static Bitmap atlas;
     private static final String[] LABELS={
@@ -313,6 +313,19 @@ public final class ActionChoiceIcons {
     public static int resolve(String action,String title,String skill){
         String a=action==null?"":action.toUpperCase(Locale.ROOT);
         String t=normalize(title);
+        // Specific approved phrases override generic combat and skill icons.
+        int extended=0, extendedLength=0;
+        for(int i=0;i<ExtendedActionChoiceIcons.LABELS.length;i++){
+            String label=normalize(ExtendedActionChoiceIcons.LABELS[i]);
+            if((t.equals(label)||t.startsWith(label+" "))&&label.length()>extendedLength){extended=BASE_TOTAL+i+1;extendedLength=label.length();}
+        }
+        if(extended!=0){
+            for(String old:LABELS){
+                String label=normalize(old);
+                if(label.length()>extendedLength&&(t.equals(label)||t.startsWith(label+" "))){extended=0;break;}
+            }
+            if(extended!=0)return extended;
+        }
         switch(a){
             case "ATTACK":return 28;
             case "HEAVY":return 29;
@@ -377,7 +390,22 @@ public final class ActionChoiceIcons {
         return atlas;
     }
     public static View view(Context context,int index,String fallback,int tint){
-        Bitmap image=index>=1&&index<=TOTAL?load(context):null;
+        if(index>BASE_TOTAL&&index<=TOTAL){
+            final android.graphics.drawable.Drawable drawable=context.getDrawable(ExtendedActionChoiceIcons.DRAWABLES[index-BASE_TOTAL-1]);
+            if(drawable==null)return new SkyrimIconView(context,fallback,tint);
+            View icon=new View(context){
+                @Override protected void onDraw(Canvas canvas){
+                    super.onDraw(canvas);
+                    int side=Math.round(Math.min(getWidth(),getHeight())*.94f);
+                    int left=(getWidth()-side)/2,top=(getHeight()-side)/2;
+                    drawable.setBounds(left,top,left+side,top+side);
+                    drawable.draw(canvas);
+                }
+            };
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            return icon;
+        }
+        Bitmap image=index>=1&&index<=BASE_TOTAL?load(context):null;
         if(image==null)return new SkyrimIconView(context,fallback,tint);
         final int cell=index-1;
         View icon=new View(context){
