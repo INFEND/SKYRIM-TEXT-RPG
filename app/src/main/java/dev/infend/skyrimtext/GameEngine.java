@@ -45,6 +45,7 @@ public final class GameEngine {
     public String name = "Странник", race = "Норд", heroClass = "Воин";
     public String gender = CharacterIdentity.MALE;
     public int portrait = 1;
+    public int minute=0;
     public int region = 0, day = 1, hour = 8, level = 1, xp = 0, maxHp = 100, hp = 100;
     public int maxStamina = 65, stamina = 65, maxMagicka = 40, magicka = 40;
     public int gold = 85, potions = 3, manaPotions = 1, attack = 12, armor = 2;
@@ -217,7 +218,7 @@ public final class GameEngine {
         if(name.length()>28)name=name.substring(0,28);
         race=RACES[RpgContent.raceIndex(desiredRace)];
         heroClass=contains(CLASSES,desiredClass)?desiredClass:"Без класса";
-        started=true;ItemCatalog.restoreAiItems(null);solitude=new SolitudeCity();compensation=new CompensationPowers();compensation.installCatalog();lastLivingResult=new JSONObject();lastCheckChance=lastCheckRoll=-1;needs=new LivingNeeds();economy=new LivingEconomy();java.util.Arrays.fill(regenBonus,0);regenIgnorePenalty=false;fixSpent=0;fixShop=new FixShopState();aiTurn=null;sceneState=new SceneState();road=new RoadEvents();katherine=new KatherineStory();alma=new AlmaStory();livia=new LiviaStory();itachi=new ItachiStory();aiJournal="";day=1;hour=8;level=1;xp=0;gold=85;potions=3;manaPotions=1;
+        started=true;ItemCatalog.restoreAiItems(null);solitude=new SolitudeCity();compensation=new CompensationPowers();compensation.installCatalog();lastLivingResult=new JSONObject();lastCheckChance=lastCheckRoll=-1;needs=new LivingNeeds();economy=new LivingEconomy();java.util.Arrays.fill(regenBonus,0);regenIgnorePenalty=false;fixSpent=0;fixShop=new FixShopState();aiTurn=null;sceneState=new SceneState();road=new RoadEvents();katherine=new KatherineStory();alma=new AlmaStory();livia=new LiviaStory();itachi=new ItachiStory();aiJournal="";day=1;hour=8;minute=0;level=1;xp=0;gold=85;potions=3;manaPotions=1;
         questStage=0;sideQuest=0;sideKills=0;boardCompleted=0;explored=0;victories=0;reputation=0;
         swordUpgraded=false;armorUpgraded=false;
         gearHpApplied=gearMpApplied=gearSpApplied=0;maxHp=100;maxStamina=100;maxMagicka=100;attack=12;armor=2;
@@ -420,7 +421,26 @@ public final class GameEngine {
         catch (JSONException ignored) { return false; }
     }
 
-    public void choose(String action) {
+    /** Advance only the game clock; never grant rest recovery or repeat an action. */
+    public void advanceMinutes(int minutes){
+        if(minutes<=0)return;
+        long total=hour*60L+minute+minutes;
+        day=(int)Math.min(Integer.MAX_VALUE,(long)day+total/1440);
+        hour=(int)(total%1440/60);minute=(int)(total%60);
+    }
+    public void choose(String action){
+        int beforeDay=day,beforeHour=hour,beforeMinute=minute;
+        String beforeMode=mode;
+        chooseInternal(action);
+        if(started&&action!=null&&day==beforeDay&&hour==beforeHour&&minute==beforeMinute&&
+                !action.equals("GO_WORLD")&&!action.endsWith("_OPEN")&&!action.startsWith("BUY_")&&
+                (!beforeMode.equals(mode)||action.startsWith("ACT:")||action.startsWith("CANON:")||
+                 action.startsWith("TALK")||"COMBAT".equals(beforeMode))){
+            advanceMinutes("COMBAT".equals(beforeMode)?1:10);
+            if(day!=beforeDay||hour!=beforeHour)syncLivingSystems();
+        }
+    }
+    private void chooseInternal(String action) {
         if (!started || action==null) return;
         lastCheckChance=lastCheckRoll=-1;
         if(solitude.custody()){solitude.choose(this,action);return;}
@@ -951,7 +971,7 @@ public final class GameEngine {
         j.put("alma",alma.save());j.put("livia",livia.save());j.put("itachi",itachi.save());
         j.put("schema",1).put("started",started).put("name",name).put("race",race).put("heroClass",heroClass)
          .put("gender",gender).put("portrait",portrait)
-         .put("region",region).put("day",day).put("hour",hour).put("level",level).put("xp",xp).put("maxHp",maxHp).put("hp",hp)
+         .put("region",region).put("day",day).put("hour",hour).put("minute",minute).put("level",level).put("xp",xp).put("maxHp",maxHp).put("hp",hp)
          .put("maxStamina",maxStamina).put("stamina",stamina).put("maxMagicka",maxMagicka).put("magicka",magicka).put("gearHpApplied",gearHpApplied).put("gearMpApplied",gearMpApplied).put("gearSpApplied",gearSpApplied)
          .put("gold",gold).put("potions",potions).put("manaPotions",manaPotions).put("attack",attack).put("armor",armor)
          .put("canonicalStage",canonicalStage).put("canonicalPhase",canonicalPhase).put("canonicalPage",canonicalPage)
@@ -980,7 +1000,7 @@ public final class GameEngine {
             g.gender=CharacterIdentity.normalizeGender(j.optString("gender",CharacterIdentity.MALE));
             g.portrait=CharacterIdentity.normalizePortrait(j.optInt("portrait",1));
             g.region=Math.max(0,Math.min(REGIONS.length-1,j.optInt("region",0)));
-            g.day=Math.max(1,j.optInt("day",1));g.hour=Math.max(0,Math.min(23,j.optInt("hour",8)));g.level=Math.max(1,Math.min(100,j.optInt("level",1)));g.xp=Math.max(0,j.optInt("xp",0));
+            g.day=Math.max(1,j.optInt("day",1));g.hour=Math.max(0,Math.min(23,j.optInt("hour",8)));g.minute=Math.max(0,Math.min(59,j.optInt("minute",0)));g.level=Math.max(1,Math.min(100,j.optInt("level",1)));g.xp=Math.max(0,j.optInt("xp",0));
             g.maxHp=Math.max(1,j.optInt("maxHp",100));g.hp=Math.max(0,Math.min(g.maxHp,j.optInt("hp",100)));
             g.maxStamina=Math.max(1,j.optInt("maxStamina",65));g.stamina=Math.max(0,Math.min(g.maxStamina,j.optInt("stamina",65)));
             g.maxMagicka=Math.max(1,j.optInt("maxMagicka",40));g.magicka=Math.max(0,Math.min(g.maxMagicka,j.optInt("magicka",40)));
