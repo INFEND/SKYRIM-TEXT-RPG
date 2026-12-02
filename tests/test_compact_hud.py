@@ -49,7 +49,12 @@ class CompactHud(unittest.TestCase):
         self.assertIn('renderLocationWeather(overview);',UI)
         self.assertIn('if(place.name.equalsIgnoreCase(game.progress.location))renderLocationWeather(wrapper);',UI)
         self.assertIn('WorldWeather.at(game.region,game.progress.location,game.day,game.hour)',UI)
-        for token in ('Math.floorMod','h/6','BASE[r]','timeGlyph()','formattedTemperature()'):
+        for token in ('Math.floorMod','boundary(slot,r)','BASE[r]','timeGlyph()','formattedTemperature()'):
             self.assertIn(token,WEATHER)
         self.assertNotIn('Random',WEATHER)
         self.assertNotIn('http',WEATHER)
+        self.assertIn('weatherMetric(strip,"calendar",WorldWeather.date(game.day),"Дата"',UI)
+        self.assertIn('w.time(game.minute)',UI)
+        self.assertIn('navigation.setGravity(Gravity.CENTER)',UI)
+        self.assertIn('text("НАВИГАЦИЯ"',UI)
+        self.assertIn('indicators.setVisibility(visibleImageCount()>=2?View.VISIBLE:View.GONE)',GALLERY)
