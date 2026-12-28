@@ -25,7 +25,13 @@ class EternisAccessTest(unittest.TestCase):
             self.assertLess(line.index("fixShopCanChange()"), line.index(mutation))
         self.assertIn("if(!fixShopCanChange())return false;if(price<=0", self.source)
 
-    def test_reason_covers_all_existing_locks(self):
+    def test_reason_covers_active_locks_without_stale_ai_draft(self):
         reason = self.source.split("private String fixShopLockReason(){", 1)[1].split("private boolean fixShopCanChange", 1)[0]
-        for condition in ("game.solitude.custody()", "aiTurnBusy", "pendingAiAction()", '"COMBAT".equals(game.mode)', "game.road.pending()"):
+        busy = self.source.split("private boolean livingBusy(){", 1)[1].split("}", 1)[0]
+        for condition in ("game.solitude.custody()", "aiTurnBusy", '"COMBAT".equals(game.mode)', "game.road.pending()"):
             self.assertIn(condition, reason)
+            self.assertIn(condition, busy)
+        # An abandoned AI draft is not an active action and must not lock the shop.
+        self.assertNotIn("pendingAiAction()", reason)
+        self.assertNotIn("pendingAiAction()", busy)
+        self.assertIn("if(!locked.isEmpty()&&!compound.equals(locked))clearAiPending();", self.source)

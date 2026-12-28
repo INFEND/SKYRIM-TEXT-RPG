@@ -9,12 +9,25 @@ class LocalAiRecovery(unittest.TestCase):
         self.assertIn("failGeneration(id",recovery)
         self.assertNotIn("connect(",recovery)
         self.assertNotIn("MSG_GENERATE",recovery)
-    def test_local_validation_does_not_restart_or_commit_invalid_turn(self):
+    def test_local_validation_allows_one_format_repair_without_committing_invalid_turn(self):
         ui=(APP/"MainActivity.java").read_text()
-        self.assertIn("if(!local&&repairAttempt==0",ui)
-        self.assertIn("AiGameTurn.parseLocalModel(answer,expectedChance)",ui)
+        # Since v1.0.334 both local and remote providers may repair JSON once.
+        # A worker crash is still never replayed (separate test above).
+        callback=ui.split("final AiStoryClient.Listener listener=new AiStoryClient.Listener(){",1)[1]
+        completed=callback.split("public void onComplete(String answer){",1)[1].split("public void onError(String error){",1)[0]
+        guard="if(repairAttempt==0&&game==originalGame&&ex instanceof org.json.JSONException)"
+        self.assertIn(guard,completed)
+        repair=completed.split(guard,1)[1]
+        self.assertIn("requestAiTurn(instruction+fix,actionResolved,proposalOnly,expectedChance,customAction,1);",repair)
+        self.assertIn("if(game==originalGame)ItemCatalog.restoreAiItems(originalGame.progress.aiItems);",completed)
+        self.assertIn("Можно выбрать любое следующее действие; сохранение не изменилось.",repair)
+        self.assertIn("AiGameTurn.parseLocalModel(answer,expectedChance)",completed)
         self.assertIn("НЕСОХРАНЁННЫЙ ОТВЕТ ИИ",ui)
-        self.assertIn("if(!game.toJson().toString().equals(saved))",ui)
+        self.assertIn("if(!game.toJson().toString().equals(saved))",completed)
+        self.assertLess(completed.index("if(!game.toJson().toString().equals(saved))"),completed.index("AiGameTurn.parseLocalModel(answer,expectedChance)"))
+        self.assertLess(completed.index("AiGameTurn.parseLocalModel(answer,expectedChance)"),completed.index("completed.apply(next,actionResolved)"))
+        self.assertLess(completed.index("completed.apply(next,actionResolved)"),completed.index("commitAiSave(next)"))
+        self.assertLess(completed.index("commitAiSave(next)"),completed.index("game=next;"))
     def test_direct_qwen_prompt_and_post_action_grounding(self):
         preview=(ENGINE/"AiScenePreview.java").read_text()
         self.assertIn('endsWith("<|im_start|>assistant")',preview)
