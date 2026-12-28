@@ -29,8 +29,13 @@ public class AiModelCompatibilityTest {
         json.remove("customChance");
         assertEquals(15,AiGameTurn.parseModel(json.toString(),15).customChance);
     }
-    @Test(expected=JSONException.class) public void conflictingChanceRejected() throws Exception {
-        AiGameTurn.parseModel(scene().toString(),5);
+    @Test public void conflictingChanceCannotOverrideEngineChance() throws Exception {
+        String response=scene().toString();
+        // Cloud and local model echoes cannot change the engine-owned chance.
+        assertEquals(5,AiGameTurn.parseModel(response,5).customChance);
+        assertEquals(5,AiGameTurn.parseLocalModel(response,5).customChance);
+        assertEquals(-1,AiGameTurn.parseModel(response,-1).customChance);
+        assertEquals(15,AiGameTurn.parseModel(response,-2).customChance);
     }
     @Test(expected=JSONException.class) public void invalidChoiceChanceRejected() throws Exception {
         JSONObject json=scene();
