@@ -58,3 +58,18 @@ class CompactHud(unittest.TestCase):
         self.assertIn('navigation.setGravity(Gravity.CENTER)',UI)
         self.assertIn('text("НАВИГАЦИЯ"',UI)
         self.assertIn('indicators.setVisibility(visibleImageCount()>=2?View.VISIBLE:View.GONE)',GALLERY)
+    def test_weather_strip_compact_density_independent_slots(self):
+        strip=UI.split('private void renderLocationWeather(',1)[1].split('private void weatherMetric(',1)[0]
+        metric=UI.split('private void weatherMetric(',1)[1].split('private void section(',1)[0]
+        self.assertEqual(strip.count('weatherMetric(strip,'),4)
+        self.assertIn('strip.setBaselineAligned(false)',strip)
+        self.assertIn('strip.setGravity(Gravity.TOP)',strip)
+        self.assertIn('new LinearLayout.LayoutParams(0,-2,1)',metric)
+        self.assertIn('lp(20,20)',metric)
+        self.assertIn('lp(-1,36)',metric)
+        self.assertIn('lp(-1,14)',metric)
+        self.assertNotIn('lp(-1,dp(',metric)
+        self.assertIn('number.setMaxLines(multiline?3:1)',metric)
+        self.assertIn('setAutoSizeTextTypeUniformWithConfiguration',metric)
+        self.assertIn('number.setIncludeFontPadding(false)',metric)
+        self.assertIn('WorldWeather.date(game.day)',strip)

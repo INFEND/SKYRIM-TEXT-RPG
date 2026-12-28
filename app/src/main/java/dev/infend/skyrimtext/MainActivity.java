@@ -1948,7 +1948,8 @@ public final class MainActivity extends Activity {
     }
     private void renderLocationWeather(LinearLayout host){
         WorldWeather w=WorldWeather.at(game.region,game.progress.location,game.day,game.hour);
-        LinearLayout strip=row();strip.setPadding(dp(4),dp(7),dp(4),dp(6));
+        LinearLayout strip=row();strip.setBaselineAligned(false);strip.setGravity(Gravity.TOP);
+        strip.setPadding(dp(4),dp(4),dp(4),dp(4));
         strip.setBackgroundColor(0xff050505);host.addView(strip,lp(-1,-2));
         int tempColor=w.temperature<=0?0xff82b9dc:w.temperature>=25?0xffe7a470:0xffd4c19f;
         weatherMetric(strip,"calendar",WorldWeather.date(game.day),"Дата",ITEM_GOLD);
@@ -1958,15 +1959,22 @@ public final class MainActivity extends Activity {
         strip.setContentDescription(WorldWeather.date(game.day)+", "+w.time(game.minute)+", "+w.weather+", "+w.formattedTemperature());
     }
     private void weatherMetric(LinearLayout host,String glyph,String value,String label,int color){
-        LinearLayout col=column();col.setGravity(Gravity.CENTER);col.setPadding(dp(2),0,dp(2),0);
+        LinearLayout col=column();col.setGravity(Gravity.TOP|Gravity.CENTER_HORIZONTAL);
+        col.setPadding(dp(2),0,dp(2),0);
         host.addView(col,new LinearLayout.LayoutParams(0,-2,1));
-        col.addView(new HudGlyphView(this,glyph,color),lp(25,25));
-        TextView number=hudText(value,13,color,true);
-        number.setSingleLine(false);number.setMaxLines(3);number.setGravity(Gravity.CENTER);
-        number.setAutoSizeTextTypeUniformWithConfiguration(9,Math.max(10,sp(13)),1,android.util.TypedValue.COMPLEX_UNIT_SP);
-        LinearLayout.LayoutParams np=lp(-1,dp(44));np.topMargin=dp(3);col.addView(number,np);
+        col.addView(new HudGlyphView(this,glyph,color),lp(20,20));
+        // lp() accepts dp, not pixels. All four metrics have identical fixed slots.
+        TextView number=text(value,13,color,true);
+        boolean multiline="calendar".equals(glyph)||"Погода".equals(label);
+        number.setSingleLine(!multiline);number.setMaxLines(multiline?3:1);
+        number.setGravity(Gravity.CENTER);number.setIncludeFontPadding(false);
+        number.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+        number.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+        number.setAutoSizeTextTypeUniformWithConfiguration(7,Math.min(14,Math.max(10,sp(13))),1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams np=lp(-1,36);np.topMargin=dp(2);col.addView(number,np);
         TextView caption=hudText(label,10,MUTED,false);
-        LinearLayout.LayoutParams cp=lp(-1,-2);cp.topMargin=dp(3);col.addView(caption,cp);
+        caption.setAutoSizeTextTypeUniformWithConfiguration(7,Math.min(11,Math.max(9,sp(10))),1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams cp=lp(-1,14);cp.topMargin=dp(1);col.addView(caption,cp);
     }
     private void section(String eyebrow,String heading,String subtitle){
         TextView over=text(eyebrow.toUpperCase(java.util.Locale.ROOT),10,MUTED,true);
