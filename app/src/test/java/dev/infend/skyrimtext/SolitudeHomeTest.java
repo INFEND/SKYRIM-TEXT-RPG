@@ -47,8 +47,12 @@ public class SolitudeHomeTest {
         g.choose("SOLITUDE:back");g.choose("SOLITUDE:visit:2");g.choose("SOLITUDE:furnish:3");
         g.choose("SOLITUDE:back");g.choose("SOLITUDE:home");g.stamina=0;
         g.choose("SOLITUDE:craft:mix:0");assertEquals(before,g.manaPotions);
-        g.stamina=50;g.choose("SOLITUDE:craft:mix:0");
-        assertEquals(before+1,g.manaPotions);assertEquals(11,g.hour);assertEquals(0,g.progress.quantity("Красный горноцвет"));
+        g.stamina=50;
+        int startHour=g.hour,startMinute=g.minute;
+        g.choose("SOLITUDE:craft:mix:0");
+        assertEquals(before+1,g.manaPotions);
+        assertEquals(startHour+1,g.hour);assertEquals(startMinute,g.minute);
+        assertEquals(0,g.progress.quantity("Красный горноцвет"));
         assertEquals(0,g.progress.quantity("Снежные ягоды"));assertEquals(SolitudeHome.MODE,g.mode);
         g=GameEngine.fromJson(g.toJson().toString());g.choose("SOLITUDE:craft:mix:0");assertEquals(before+1,g.manaPotions);
     }
@@ -74,9 +78,11 @@ public class SolitudeHomeTest {
         assertTrue(g.progress.equip(SolitudeCraft.BASE_RING));
         g.choose("SOLITUDE:craft:enchant:ring");assertEquals(0,g.progress.quantity(SolitudeCraft.ENCHANT_RING));
         g.progress.unequip(SolitudeCraft.BASE_RING);
+        int startHour=g.hour,startMinute=g.minute;
         g.choose("SOLITUDE:craft:enchant:ring");
         assertEquals(1,g.progress.quantity(SolitudeCraft.ENCHANT_RING));assertEquals(0,g.progress.quantity(SolitudeCraft.SOUL_GEM));
-        assertEquals(0,g.progress.quantity(SolitudeCraft.BASE_RING));assertEquals(11,g.hour);
+        assertEquals(0,g.progress.quantity(SolitudeCraft.BASE_RING));
+        assertEquals(startHour+1,g.hour);assertEquals(startMinute,g.minute);
         double limit=g.progress.carryLimit();assertTrue(g.progress.equip(SolitudeCraft.ENCHANT_RING));
         assertEquals(limit+10,g.progress.carryLimit(),0.001);
         g=GameEngine.fromJson(g.toJson().toString());assertEquals(limit+10,g.progress.carryLimit(),0.001);
